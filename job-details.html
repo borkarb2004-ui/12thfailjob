@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Details - 12fail job.com</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+
+      <div class="header-inner">
+          <a href="index.html" class="12th fail job logo">12failjob.com</a>
+      
+
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="post-job.html">Post a Job</a></li>
+          <li><a href="login.html" class="btn btn-primary">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a href="jobs.html" class="meta" style="display: inline-block; margin-bottom: 1rem;">← Back to jobs</a>
+
+    <article class="card">
+      <div class="job-detail-header">
+        <h1 id="jobTitle">Shop Assistant</h1>
+        <p class="company" id="jobCompany">Retail Store Pvt Ltd</p>
+        <p class="meta"><span id="jobLocation">📍 Delhi</span><span id="jobEducation">10th / 12th</span><span id="jobSalary">₹8,000 - ₹12,000</span></p>
+        <div class="tags mt-1" id="jobTags">
+          <span class="tag">Full-time</span></div>
+          </div>
+           <div class="job-detail-body">
+          <a href="https://wa.me/9527067308?text=Hello%20I%20want%20to%20apply%20for%20Delivery%20Boy%20Job"
+       class="whatsapp-btn"
+       target="_blank">
+       Apply on WhatsApp
+    </a>
+      
+        <h4>About the role</h4>
+        <p id="jobAbout">We are looking for a reliable shop assistant to help with daily store operations. You will handle customer queries, keep the store tidy, and assist with stock.</p>
+        <h4>Requirements</h4>
+        <ul id="jobRequirements">
+          <li> 12th fail & 18+ </li>
+          <li>Basic Hindi </li>
+          <li>Willing to work in shifts</li>
+        </ul>
+        <h4>Responsibilities</h4>
+        <ul id="jobResponsibilities">
+          <li>Assist customers and maintain cleanliness</li>
+          <li>Help in stocking and inventory</li>
+          <li>Follow store rules and timings</li>
+        </ul>
+        <h4>Contact</h4>
+        <p id="jobContact">Apply via email: jobs@retailstore.com or call 98765 43210</p>
+      </div>
+      <div class="mt-2">
+        <a href="login.html?redirect=job-details.html?id=1" class="btn btn-primary btn-block">Apply for this job</a>
+      </div>
+    </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><a href="index.html">12failjob.com</a> — Jobs for 12th fail18+ students.</p>
+      <p class="mt-1"><a href="jobs.html">Jobs</a> · <a href="post-job.html">Post Job</a> · <a href="login.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    (function() {
+      var data = {
+        1: { title: 'Shop Assistant', company: 'Retail Store Pvt Ltd', location: 'Delhi', education: '12th fail/18+', salary: '₹8,000 - ₹12,000', about: 'We are looking for a reliable shop assistant to help with daily store operations. You will handle customer queries, keep the store tidy, and assist with stock.', requirements: ['12th fail', 'Basic Hindi ', 'Willing to work in shifts'], responsibilities: ['Assist customers and maintain cleanliness', 'Help in stocking and inventory', 'Follow store rules and timings'], contact: 'Apply via email: jobs@retailstore.com or call 98765 43210' },
+        2: { title: 'Delivery Helper', company: 'Quick Logistics', location: 'Mumbai', education: '12th fail', salary: '₹10,000 - ₹15,000', about: 'Join our delivery team to load, unload and deliver packages in the city. Two-wheeler preferred but not mandatory.', requirements: ['12th fail', 'Local area knowledge', 'Physically fit'], responsibilities: ['Load and unload parcels', 'Assist driver with deliveries', 'Maintain delivery records'], contact: 'Call 98765 43211 or visit our office at Andheri.' },
+        3: { title: 'Cafe Helper', company: 'Shree Cafe', location: 'Bangalore', education: '12th fail', salary: '₹9,000 - ₹14,000', about: 'We need a cafe helper to assist with serving customers, cleaning tables and maintaining kitchen hygiene.', requirements: ['12th fail', 'Good hygiene practices', 'Willing to work in shifts'], responsibilities: ['Serve customers and take orders', 'Clean tables and kitchen area', 'Support kitchen staff'], contact: 'Email resume to hr@shreecafe.com' },
+        4: { title: 'Warehouse Helper', company: 'Storage Co', location: 'Pune', education: '12th fail', salary: '₹9,000 - ₹13,000', about: 'Warehouse helper needed for packing, labelling and organising goods.', requirements: ['12th fail', 'Able to lift moderate weight', 'Punctual'], responsibilities: ['Pack and label items', 'Keep warehouse organised', 'Support loading and unloading'], contact: 'Apply at our warehouse in Chakan or call 98765 43213.' },
+        5: { title: 'Front Desk Assistant', company: 'Office Services', location: 'Pune', education: '12th fail', salary: '₹10,000 - ₹14,000', about: 'Front desk receptionist for greeting visitors, answering calls and basic admin work.', requirements: ['12th fail', 'Good communication in  Hindi', 'Neat appearance'], responsibilities: ['Greet visitors and answer calls', 'Maintain visitor register', 'Assist with basic admin'], contact: 'Send resume to reception@officeservices.in' },
+        6: { title: 'Sales Associate', company: 'Mobile Store Chain', location: 'Hyderabad', education: ' 12th/18+', salary: '₹8,000 - ₹12,000', about: 'Sales associate for mobile and accessory sales. We provide product training.', requirements: [' 12th fail or 18+', 'Interest in mobile phones', 'Friendly with customers'], responsibilities: ['Assist customers with products', 'Achieve daily sales targets', 'Keep display neat'], contact: 'Walk in to any of our stores or call 98765 43215.' }
+      };
+      var id = parseInt(new URLSearchParams(location.search).get('id'), 10) || 1;
+      var job = data[id] || data[1];
+      document.getElementById('jobTitle').textContent = job.title;
+      document.getElementById('jobCompany').textContent = job.company;
+      document.getElementById('jobLocation').textContent = '📍 ' + job.location;
+      document.getElementById('jobEducation').textContent = job.education;
+      document.getElementById('jobSalary').textContent = job.salary;
+      document.getElementById('jobAbout').textContent = job.about;
+      document.getElementById('jobRequirements').innerHTML = job.requirements.map(function(r) { return '<li>' + r + '</li>'; }).join('');
+      document.getElementById('jobResponsibilities').innerHTML = job.responsibilities.map(function(r) { return '<li>' + r + '</li>'; }).join('');
+      document.getElementById('jobContact').textContent = job.contact;
+      document.title = job.title + ' - 12failjob.com';
+    })();
+  </script>
+</body>
+</html>

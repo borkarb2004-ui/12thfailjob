@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12failjob.com - Jobs for 12th Students</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<script>setTimeout(()=>{
+  document.getElementById("intro").style.display = "none";
+},4000);</script>
+
+<body>
+  <!--Intro Animation-->
+  <div id="intro">
+    <h1>Welcome to<span> 12th Fail Job</span> </h1>
+
+  </div>
+  <header class="site-header">
+    <div class="banner">
+      <img src="12thfailjob banner.jpeg" alt="12failjob banner" class="banner-image">
+      <div class="banner-content">
+
+        <h1>12th Fail Job Portal</h1>
+        <p>Job for 12th Fail Students</p>
+        <a href="jobs.html" class="banner-btn">Apply Now</a>
+      </div>
+    </div>
+    <div class="header-inner">
+      <a href="index.html" class="logo">12failjob.com</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="post-job.html">Post a Job</a></li>
+          <li><a href="login.html" class="btn btn-primary">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+
+      <h1>Find Jobs for 12th fail</h1>
+      <p>No degree? No problem. Discover opportunities that value your skills and willingness to learn.</p>
+      <a href="jobs.html" class="btn btn-outline" style="color: #fff; border-color: #fff;">Browse Jobs</a>
+    </section>
+
+    <section class="search-box">
+      <input type="text" id="searchKeyword" placeholder="Job title or keyword" aria-label="Search by keyword">
+      <select id="searchLocation" aria-label="Location">
+        <option value="">All locations</option>
+        <option value="delhi">Delhi</option>
+        <option value="mumbai">Mumbai</option>
+        <option value="bangalore">Bangalore</option>
+        <option value="chennai">Chennai</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="kolkata">Kolkata</option>
+        <option value="pune">Pune</option>
+      </select>
+      <select id="searchEducation" aria-label="Education">
+        <option value="">Education level</option>
+    <option value="18+">18+student</option>
+        <option value="12th">12th fail</option>
+      </select>
+      <button type="button" class="btn btn-primary" onclick="window.location.href='jobs.html?' + getSearchParams()">Search</button>
+    </section>
+
+    <h2 class="section-title">Featured Jobs</h2>
+    <div class="grid-2" id="featuredJobs">
+      <a href="job-details.html?id=1" class="card job-card">
+        <h3 class="card-title">Shop Assistant</h3>
+        <p class="company">Retail Store Pvt Ltd</p>
+        <p class="meta"><span>📍 Delhi</span><span> 12th fail</span></p>
+        <div class="tags">
+          <span class="tag">Full-time</span>
+          <span class="tag">₹8,000 - ₹12,000</span>
+        </div>
+      </a>
+      <a href="job-details.html?id=2" class="card job-card">
+        <h3 class="card-title">Delivery Helper</h3>
+        <p class="company">Quick Logistics</p>
+        <p class="meta"><span>📍 Mumbai</span><span>12th fail</span></p>
+        <div class="tags">
+          <span class="tag">Full-time</span>
+          <span class="tag">₹10,000 - ₹15,000</span>
+        </div>
+      </a>
+      <a href="job-details.html?id=3" class="card job-card">
+        <h3 class="card-title">Cafe Helper</h3>
+        <p class="company">Shree Cafe</p>
+        <p class="meta"><span>📍 Bangalore</span><span>12th fail</span></p>
+        <div class="tags">
+          <span class="tag">Full-time</span>
+          <span class="tag">₹9,000 - ₹14,000</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="text-center mt-2">
+      <a href="jobs.html" class="btn btn-primary">View All Jobs</a>
+    </div>
+
+    <section class="card mt-2 text-center">
+      <h3>Are you an employer?</h3>
+      <p class="meta mb-2">Post jobs and reach candidates with  12th fail.</p>
+      <a href="post-job.html" class="btn btn-outline">Post a Job</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><a href="index.html">12failjob.com</a> — Jobs for  12th fail students.</p>
+      <p class="mt-1"><a href="jobs.html">Jobs</a> · <a href="post-job.html">Post Job</a> · <a href="login.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    function getSearchParams() {
+      var k = document.getElementById('searchKeyword').value;
+      var loc = document.getElementById('searchLocation').value;
+      var edu = document.getElementById('searchEducation').value;
+      var p = [];
+      if (k) p.push('q=' + encodeURIComponent(k));
+      if (loc) p.push('location=' + encodeURIComponent(loc));
+      if (edu) p.push('education=' + encodeURIComponent(edu));
+      return p.join('&');
+    }
+  </script>
+</body>
+</html>

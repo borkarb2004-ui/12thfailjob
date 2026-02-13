@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Browse Jobs - 12failjob.com</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+
+
+      <a href="index.html" class="logo">12failjob.com</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="post-job.html">Post a Job</a></li>
+          <li><a href="login.html" class="btn btn-primary">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="section-title">Browse Jobs</h1>
+    <p class="meta mb-2">Jobs for  12th fail and 18+  candidates.</p>
+
+    <section class="search-box">
+      <input type="text" id="searchKeyword" placeholder="Job title or keyword" aria-label="Search">
+      <select id="searchLocation" aria-label="Location">
+        <option value="">All locations</option>
+        <option value="delhi">Delhi</option>
+        <option value="mumbai">Mumbai</option>
+        <option value="bangalore">Bangalore</option>
+        <option value="pune">Pune</option>
+        <option value="Pune">Pune</option>
+        <option value="hyderabad">Hyderabad</option>
+        
+      </select>
+      <select id="searchEducation" aria-label="Education">
+        <option value="">Education</option>
+        <option value="12th">12th fail</option>
+        <option value="18+">18+ student</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="btnSearch">Search</button>
+    </section>
+
+    <div class="grid-2" id="jobList">
+      <a href="job-details.html?id=1" class="card job-card">
+        <h3 class="card-title">Shop Assistant</h3>
+        <p class="company">Retail Store Pvt Ltd</p>
+        <p class="meta"><span>📍 Delhi</span><span>12th / 18+</span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹8,000 - ₹12,000</span></div>
+      </a>
+      <a href="job-details.html?id=2" class="card job-card">
+        <h3 class="card-title">Delivery Helper</h3>
+        <p class="company">Quick Logistics</p>
+        <p class="meta"><span>📍 Mumbai</span><span>12th fail</span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹10,000 - ₹15,000</span></div>
+      </a>
+      <a href="job-details.html?id=3" class="card job-card">
+        <h3 class="card-title">Cafe Helper</h3>
+        <p class="company">Shree Cafe</p>
+        <p class="meta"><span>📍 Bangalore</span><span>12th fail</span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹9,000 - ₹14,000</span></div>
+      </a>
+      <a href="job-details.html?id=4" class="card job-card">
+        <h3 class="card-title">Warehouse Helper</h3>
+        <p class="company">Storage Co</p>
+        <p class="meta"><span>📍 Pune</span><span>18+ student</span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹9,000 - ₹13,000</span></div>
+      </a>
+      <a href="job-details.html?id=5" class="card job-card">
+        <h3 class="card-title">Front Desk Assistant</h3>
+        <p class="company">Office Services</p>
+        <p class="meta"><span>📍 Pune</span><span>12th fail</span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹10,000 - ₹14,000</span></div>
+      </a>
+      <a href="job-details.html?id=6" class="card job-card">
+        <h3 class="card-title">Sales Associate</h3>
+        <p class="company">Mobile Store Chain</p>
+        <p class="meta"><span>📍 Hyderabad</span><span>12th fail </span></p>
+        <div class="tags"><span class="tag">Full-time</span><span class="tag">₹8,000 - ₹12,000</span></div>
+      </a>
+    </div>
+
+    <p id="noResults" class="text-center meta" style="display: none;">No jobs match your filters. Try changing search or filters.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><a href="index.html">12failjob.com</a> — Jobs for 12th fail & 18+ students.</p>
+      <p class="mt-1"><a href="jobs.html">Jobs</a> · <a href="post-job.html">Post Job</a> · <a href="login.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    (function() {
+      var params = new URLSearchParams(location.search);
+      if (params.get('q')) document.getElementById('searchKeyword').value = params.get('q');
+      if (params.get('location')) document.getElementById('searchLocation').value = params.get('location');
+      if (params.get('education')) document.getElementById('searchEducation').value = params.get('education');
+
+      document.getElementById('btnSearch').addEventListener('click', function() {
+        var q = document.getElementById('searchKeyword').value.trim().toLowerCase();
+        var loc = document.getElementById('searchLocation').value.toLowerCase();
+        var edu = document.getElementById('searchEducation').value.toLowerCase();
+        var cards = document.querySelectorAll('#jobList .job-card');
+        var visible = 0;
+        cards.forEach(function(card) {
+          var text = (card.querySelector('.card-title').textContent + ' ' + card.querySelector('.company').textContent + ' ' + card.querySelector('.meta').textContent).toLowerCase();
+          var matchQ = !q || text.indexOf(q) !== -1;
+          var matchLoc = !loc || text.indexOf(loc) !== -1;
+          var matchEdu = !edu || text.indexOf(edu) !== -1 || (edu === '12th' && text.indexOf('12th') !== -1) || (edu === '18+' && text.indexOf('18+') !== -1);
+          var show = matchQ && matchLoc && matchEdu;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+      });
+    })();
+  </script>
+</body>
+</html>

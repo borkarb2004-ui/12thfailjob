@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Register - 12failjob.com</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">12failjob.com</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="post-job.html">Post a Job</a></li>
+          <li><a href="login.html" class="btn btn-primary">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-container">
+      <h1 class="section-title text-center">Login or Register</h1>
+      <p class="meta text-center mb-2">Job seekers and employers — one place.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Login</button>
+        <button type="button" class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <div id="loginPanel" class="auth-panel active card">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email *</label>
+            <input type="email" id="loginEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password *</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+
+      <div id="registerPanel" class="auth-panel card">
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Full name *</label>
+            <input type="text" id="regName" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email *</label>
+            <input type="email" id="regEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="regType">I am a *</label>
+            <select id="regType" required>
+              <option value="">Select</option>
+              <option value="jobseeker">Job seeker (12th fail)</option>
+              <option value="employer">Employer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password *</label>
+            <input type="password" id="regPassword" required placeholder="Min 6 characters" minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm password *</label>
+            <input type="password" id="regConfirm" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><a href="index.html">12failjob.com</a> — Jobs for  12th fail students.</p>
+      <p class="mt-1"><a href="jobs.html">Jobs</a> · <a href="post-job.html">Post Job</a> · <a href="login.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    (function() {
+      var tabs = document.querySelectorAll('.auth-tab');
+      var panels = document.querySelectorAll('.auth-panel');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var t = this.getAttribute('data-tab');
+          tabs.forEach(function(x) { x.classList.remove('active'); });
+          panels.forEach(function(p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          document.getElementById(t + 'Panel').classList.add('active');
+        });
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var redirect = new URLSearchParams(location.search).get('redirect') || 'index.html';
+        alert('Login successful! (Demo — no backend)');
+        window.location.href = redirect;
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var p1 = document.getElementById('regPassword').value;
+        var p2 = document.getElementById('regConfirm').value;
+        if (p1 !== p2) {
+          alert('Passwords do not match.');
+          return;
+        }
+        alert('Registration successful! (Demo — no backend)');
+        tabs[0].click();
+      });
+    })();
+  </script>
+</body>
+</html>

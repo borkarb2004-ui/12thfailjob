@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - 12failjob.com</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">12failjob.com</a>
+      
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="post-job.html">Post a Job</a></li>
+          <li><a href="login.html" class="btn btn-primary">Login / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="section-title">Post a Job</h1>
+    <p class="meta mb-2">Reach  12th fail candidates. Fill the form below.</p>
+
+    <div class="card" style="max-width: 560px;">
+      <form id="postJobForm">
+        <div class="form-group">
+          <label for="jobTitle">Job title *</label>
+          <input type="text" id="jobTitle" required placeholder="e.g. Shop Assistant">
+        </div>
+        <div class="form-group">
+          <label for="companyName">Company name *</label>
+          <input type="text" id="companyName" required placeholder="Your company name">
+        </div>
+        <div class="form-group">
+          <label for="location">Location *</label>
+          <select id="location" required>
+            <option value="">Select city</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Pune">Pune</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="education">Education required *</label>
+          <select id="education" required>
+            <option value="">Select</option>
+            <option value="18+">18+ student</option>
+            <option value="12th">12th fail</option>
+            <option value="18+/12th">18+ or 12th fail</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="salary">Salary range (e.g. ₹8,000 - ₹12,000)</label>
+          <input type="text" id="salary" placeholder="₹8,000 - ₹12,000">
+        </div>
+        <div class="form-group">
+          <label for="jobType">Job type *</label>
+          <select id="jobType" required>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description">Job description *</label>
+          <textarea id="description" required placeholder="Describe the role, what the candidate will do..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="requirements">Requirements (one per line)</label>
+          <textarea id="requirements" placeholder="18+ or 12th fail&#10;Good communication"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="contact">Contact (email or phone) *</label>
+          <input type="text" id="contact" required placeholder="Email or phone for applications">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Post Job</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><a href="index.html">12failjob.com</a> — Jobs for 18+ & 12th fail students.</p>
+      <p class="mt-1"><a href="jobs.html">Jobs</a> · <a href="post-job.html">Post Job</a> · <a href="login.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById('postJobForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your job has been submitted. It will be reviewed and published shortly.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
